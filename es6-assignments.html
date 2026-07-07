@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ES6 JavaScript — Student Assignments</title>
+  <style>
+    :root {
+      --ink: #1a1a2e;
+      --muted: #4a5568;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --border: #e2e8f0;
+      --code-bg: #f8fafc;
+      --success: #059669;
+      --warning: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      line-height: 1.6;
+      background: #eef2f7;
+      padding: 24px;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 32px;
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .toolbar h1 {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .content {
+      padding: 36px 40px 48px;
+    }
+
+    .cover {
+      text-align: center;
+      padding-bottom: 28px;
+      margin-bottom: 32px;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .cover .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .cover h2 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .cover p {
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 28px 0 0;
+      text-align: left;
+    }
+
+    .meta-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+    }
+
+    .meta-box label {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .meta-box .line {
+      border-bottom: 1px solid var(--border);
+      min-height: 22px;
+    }
+
+    section {
+      margin-bottom: 36px;
+      page-break-inside: avoid;
+    }
+
+    section h3 {
+      font-size: 1.25rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    section h3 .num {
+      background: var(--accent);
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    section > p.lead {
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+    }
+
+    .concept-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      background: #fff;
+    }
+
+    .concept-card h4 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .concept-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    code {
+      font-family: inherit;
+    }
+
+    .assignment {
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 28px;
+      background: linear-gradient(135deg, #f8fbff 0%, #fff 100%);
+      page-break-inside: avoid;
+    }
+
+    .assignment-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .assignment h3 {
+      margin: 0;
+      color: var(--ink);
+      font-size: 1.2rem;
+    }
+
+    .points {
+      background: var(--warning);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .requirements {
+      list-style: none;
+      margin: 14px 0;
+    }
+
+    .requirements li {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+    }
+
+    .requirements li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .pseudo {
+      margin-top: 16px;
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      background: var(--accent-soft);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .pseudo strong {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .pseudo pre {
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-size: 0.8rem;
+      color: var(--ink);
+    }
+
+    .answer-space {
+      margin-top: 18px;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      min-height: 180px;
+      padding: 12px;
+    }
+
+    .answer-space label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .checklist-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-top: 20px;
+    }
+
+    .checklist-table th,
+    .checklist-table td {
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      text-align: left;
+    }
+
+    .checklist-table th {
+      background: var(--code-bg);
+      font-weight: 600;
+    }
+
+    .checklist-table td:last-child {
+      width: 60px;
+      text-align: center;
+    }
+
+    footer.note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      margin-top: 12px;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+
+      .page {
+        box-shadow: none;
+        border-radius: 0;
+        max-width: 100%;
+      }
+
+      .toolbar,
+      .no-print {
+        display: none !important;
+      }
+
+      .content {
+        padding: 24px 28px;
+      }
+
+      section,
+      .assignment,
+      .concept-card {
+        page-break-inside: avoid;
+      }
+
+      pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+    }
+
+    @page {
+      margin: 1.5cm;
+      size: A4;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="toolbar no-print">
+      <h1>ES6 Assignments — Printable Worksheet</h1>
+      <div class="toolbar-actions">
+        <button class="btn-secondary" onclick="window.print()">Print / Save as PDF</button>
+        <button class="btn-primary" onclick="downloadPDF()">Download PDF</button>
+      </div>
+    </div>
+
+    <div class="content" id="worksheet">
+      <header class="cover">
+        <span class="badge">ECMAScript 6 (ES6)</span>
+        <h2>JavaScript Modern Features<br />Practice Assignments</h2>
+        <p>
+          Review the ES6 concepts below, then complete <strong>Assignment 1</strong> and
+          <strong>Assignment 2</strong>. Each solution must use the features listed in the
+          requirements. Write your code in a separate <code>.js</code> file and test with Node.js.
+        </p>
+        <div class="meta-grid">
+          <div class="meta-box">
+            <label>Student Name</label>
+            <div class="line"></div>
+          </div>
+          <div class="meta-box">
+            <label>Roll / ID</label>
+            <div class="line"></div>
+          </div>
+          <div class="meta-box">
+            <label>Date</label>
+            <div class="line"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- CONCEPT REVIEW -->
+      <section>
+        <h3><span class="num">§</span> ES6 Concept Review</h3>
+        <p class="lead">Study these examples before attempting the assignments.</p>
+
+        <div class="concept-card">
+          <h4>1. let &amp; const (Block Scope)</h4>
+          <p>Variables declared with <code>let</code> and <code>const</code> are block-scoped, unlike <code>var</code>.</p>
+          <pre><code>const MAX_RETRIES = 3;
+let attempt = 0;
+
+for (let i = 0; i &lt; MAX_RETRIES; i++) {
+  attempt = i + 1;
+}</code></pre>
+        </div>
+
+        <div class="concept-card">
+          <h4>2. Arrow Functions</h4>
+          <p>Shorter function syntax. Great for callbacks and array methods.</p>
+          <pre><code>const double = (n) => n * 2;
+const greet = (name = "Student") => `Hello, ${name}!`;
+
+[1, 2, 3].map((n) => n * 2); // [2, 4, 6]</code></pre>
+        </div>
+
+        <div class="concept-card">
+          <h4>3. Template Literals</h4>
+          <p>Embed expressions inside backtick strings.</p>
+          <pre><code>const user = "Ali";
+const message = `Welcome back, ${user}! You have ${5} new messages.`;</code></pre>
+        </div>
+
+        <div class="concept-card">
+          <h4>4. Destructuring</h4>
+          <p>Extract values from arrays or properties from objects.</p>
+          <pre><code>const [first, second] = ["apple", "banana", "cherry"];
+const { name, age } = { name: "Sara", age: 20 };
+const { city = "Karachi" } = { }; // default value</code></pre>
+        </div>
+
+        <div class="concept-card">
+          <h4>5. Spread Operator (...)</h4>
+          <p>Expand arrays/objects. Useful for copying and merging.</p>
+          <pre><code>const nums = [1, 2, 3];
+const more = [...nums, 4, 5];        // [1, 2, 3, 4, 5]
+const merged = { ...{ a: 1 }, b: 2 }; // { a: 1, b: 2 }</code></pre>
+        </div>
+
+        <div class="concept-card">
+          <h4>6. Rest Operator (...)</h4>
+          <p>Collect remaining arguments or array items into one array.</p>
+          <pre><code>const sum = (...numbers) => numbers.reduce((total, n) => total + n, 0);
+sum(1, 2, 3, 4); // 10
+
+const [head, ...tail] = [10, 20, 30, 40]; // head=10, tail=[20,30,40]</code></pre>
+        </div>
+
+        <div class="concept-card">
+          <h4>7. Default Parameters</h4>
+          <p>Assign default values when an argument is missing.</p>
+          <pre><code>const createUser = (name, role = "student", active = true) => ({
+  name, role, active
+});</code></pre>
+        </div>
+
+        <div class="concept-card">
+          <h4>8. Promises — .then() &amp; .catch()</h4>
+          <p>Handle asynchronous operations and chain results.</p>
+          <pre><code>const fetchData = () =>
+  new Promise((resolve, reject) => {
+    const ok = true;
+    setTimeout(() => (ok ? resolve({ id: 1 }) : reject("Failed")), 1000);
+  });
+
+fetchData()
+  .then((data) => `User #${data.id}`)
+  .then((msg) => console.log(msg))
+  .catch((err) => console.error(err));</code></pre>
+        </div>
+
+        <div class="concept-card">
+          <h4>9. async / await</h4>
+          <p>Write asynchronous code that reads like synchronous code.</p>
+          <pre><code>const loadUser = async (id) => {
+  try {
+    const response = await fetchData();
+    return { ...response, id };
+  } catch (error) {
+    console.error("Error:", error);
+    return null;
+  }
+};</code></pre>
+        </div>
+
+        <div class="concept-card">
+          <h4>10. Array Methods (map, filter, reduce)</h4>
+          <p>Functional-style array processing — commonly used with arrow functions.</p>
+          <pre><code>const scores = [45, 78, 92, 61];
+const passed = scores.filter((s) => s >= 60);
+const total  = scores.reduce((sum, s) => sum + s, 0);</code></pre>
+        </div>
+
+        <div class="concept-card">
+          <h4>11. for...of Loop</h4>
+          <p>Iterate over iterable values (arrays, strings, etc.).</p>
+          <pre><code>const fruits = ["mango", "grape"];
+for (const fruit of fruits) {
+  console.log(fruit.toUpperCase());
+}</code></pre>
+        </div>
+
+        <div class="concept-card">
+          <h4>12. Classes</h4>
+          <p>Syntactic sugar over constructor functions and prototypes.</p>
+          <pre><code>class Student {
+  constructor(name, grade) {
+    this.name = name;
+    this.grade = grade;
+  }
+  describe = () => `${this.name} is in grade ${this.grade}`;
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- ASSIGNMENT 1 -->
+      <section>
+        <div class="assignment">
+          <div class="assignment-header">
+            <h3>Assignment 1 — Async Student Grade Fetcher</h3>
+            <span class="points">25 Points</span>
+          </div>
+          <p>
+            Build a small program that simulates fetching student grades from a server.
+            You will use Promises, <code>async/await</code>, arrow functions, spread/rest,
+            destructuring, and template literals.
+          </p>
+
+          <ul class="requirements">
+            <li>Create an arrow function <code>simulateFetch</code> that returns a <code>Promise</code>. After 1 second, it should <code>resolve</code> with an array of student objects: <code>{ id, name, score }</code>.</li>
+            <li>Create an arrow function <code>getPassingStudents</code> that uses <code>async/await</code> and a <code>try/catch</code> block to call <code>simulateFetch</code>.</li>
+            <li>Use <strong>destructuring</strong> inside a <code>.then()</code> or <code>await</code> callback to read <code>name</code> and <code>score</code> from each student.</li>
+            <li>Use <strong>spread</strong> to merge a default object <code>{ status: "active" }</code> into each student before filtering.</li>
+            <li>Use <strong>filter</strong> (with an arrow function) to keep only students with <code>score &gt;= 50</code>.</li>
+            <li>Use a <strong>rest parameter</strong> in a helper function <code>formatReport(student, ...labels)</code> that returns a template literal like: <code>"Sara — 78 (honors, active)"</code>.</li>
+            <li>Chain at least one <code>.then()</code> and handle errors with <code>.catch()</code> <em>or</em> use <code>try/catch</code> with <code>await</code>.</li>
+            <li>Log the final report using <code>for...of</code>.</li>
+          </ul>
+
+          <div class="pseudo">
+            <strong>Pseudo Code</strong>
+            <pre><code>simulateFetch = () => new Promise(...)
+  // resolve after 1s with [{ id:1, name:"Ali", score:45 }, { id:2, name:"Sara", score:78 }, ...]
+
+getPassingStudents = async () => {
+  try {
+    students = await simulateFetch()
+    enriched = students.map(student => ({ ...defaultStatus, ...student }))
+    passing = enriched.filter(student => student.score >= 50)
+
+    for (student of passing) {
+      report = formatReport(student, "honors", "active")
+      console.log(report)
+    }
+  } catch (error) {
+    console.error(error)
+  }
+}
+
+// Also demonstrate .then().catch() chain somewhere in your file
+simulateFetch()
+  .then(data => /* use spread or map */)
+  .catch(err => console.error(err))
+
+getPassingStudents()</code></pre>
+          </div>
+
+          <div class="answer-space">
+            <label>Your solution (write code here or attach separate .js file)</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- ASSIGNMENT 2 -->
+      <section>
+        <div class="assignment">
+          <div class="assignment-header">
+            <h3>Assignment 2 — ES6 Utility Toolkit</h3>
+            <span class="points">25 Points</span>
+          </div>
+          <p>
+            Create a reusable utility module-style script that processes a shopping cart.
+            This assignment focuses on classes, default parameters, destructuring,
+            spread/rest, arrow functions, and Promise chaining.
+          </p>
+
+          <ul class="requirements">
+            <li>Define a <strong>class</strong> <code>CartItem</code> with a constructor that takes <code>name</code>, <code>price</code>, and <code>qty = 1</code> (default parameter).</li>
+            <li>Add an arrow function method <code>getTotal</code> that returns <code>price * qty</code>.</li>
+            <li>Write an arrow function <code>buildCart</code> that accepts <strong>rest parameters</strong> <code>(...items)</code> and returns an array of <code>CartItem</code> instances.</li>
+            <li>Write <code>applyDiscount</code> using <strong>destructuring</strong>: <code>({ percent = 10, code = "SAVE10" } = {})</code> and return a new cart array using <strong>spread</strong> (do not mutate the original).</li>
+            <li>Write <code>calculateTotal</code> using <strong>reduce</strong> and an arrow function.</li>
+            <li>Write <code>processCheckout</code> that returns a <code>Promise</code>. It should:
+              <ul style="margin-top:8px; padding-left:20px; list-style:disc;">
+                <li><code>resolve</code> after 1.5 seconds with the final total if total &gt; 0</li>
+                <li><code>reject</code> with message <code>"Cart is empty"</code> if total is 0</li>
+              </ul>
+            </li>
+            <li>Create <code>checkout</code> as an <code>async</code> arrow function that <code>await</code>s <code>processCheckout</code> and logs a template literal receipt.</li>
+            <li>Demonstrate a <code>.then().catch()</code> chain on <code>processCheckout</code> as an alternative path in the same file.</li>
+          </ul>
+
+          <div class="pseudo">
+            <strong>Pseudo Code</strong>
+            <pre><code>class CartItem {
+  constructor(name, price, qty = 1) { ... }
+  getTotal = () => this.price * this.qty
+}
+
+buildCart = (...items) => items.map(([name, price, qty]) => new CartItem(name, price, qty))
+
+applyDiscount = (cart, { percent = 10, code = "SAVE10" } = {}) =>
+  cart.map(item => ({ ...item, discountedPrice: item.price * (1 - percent/100) }))
+
+calculateTotal = (cart) => cart.reduce((sum, item) => sum + item.getTotal(), 0)
+
+processCheckout = (total) => new Promise((resolve, reject) => {
+  setTimeout(() => {
+    total > 0 ? resolve({ total, status: "paid" }) : reject("Cart is empty")
+  }, 1500)
+})
+
+checkout = async (cart) => {
+  try {
+  const total = calculateTotal(cart)
+  const receipt = await processCheckout(total)
+  console.log(`Payment of Rs ${receipt.total} successful!`)
+  } catch (e) { console.error(e) }
+}
+
+// Sample usage
+const cart = buildCart(["Pen", 50, 2], ["Notebook", 120, 1])
+processCheckout(calculateTotal(cart))
+  .then(r => console.log("Then:", r))
+  .catch(e => console.error("Catch:", e))
+
+checkout(cart)</code></pre>
+          </div>
+
+          <div class="answer-space">
+            <label>Your solution (write code here or attach separate .js file)</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- SELF CHECK -->
+      <section>
+        <h3><span class="num">✓</span> Self-Check Before Submitting</h3>
+        <p class="lead">Tick each box after you have used the feature in your code.</p>
+        <table class="checklist-table">
+          <thead>
+            <tr>
+              <th>ES6 Feature</th>
+              <th>Used?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>let / const</td><td>☐</td></tr>
+            <tr><td>Arrow functions</td><td>☐</td></tr>
+            <tr><td>Template literals</td><td>☐</td></tr>
+            <tr><td>Destructuring</td><td>☐</td></tr>
+            <tr><td>Spread operator (...)</td><td>☐</td></tr>
+            <tr><td>Rest operator (...)</td><td>☐</td></tr>
+            <tr><td>Default parameters</td><td>☐</td></tr>
+            <tr><td>Promises</td><td>☐</td></tr>
+            <tr><td>.then() / .catch()</td><td>☐</td></tr>
+            <tr><td>async / await</td><td>☐</td></tr>
+            <tr><td>try / catch</td><td>☐</td></tr>
+            <tr><td>map / filter / reduce</td><td>☐</td></tr>
+            <tr><td>for...of</td><td>☐</td></tr>
+            <tr><td>Classes</td><td>☐</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <footer class="note">
+        <strong>Submission:</strong> Save your work as <code>assignment1.js</code> and
+        <code>assignment2.js</code>. Run with <code>node assignment1.js</code> and
+        <code>node assignment2.js</code>. Include console output screenshots or terminal
+        logs if submitting digitally.
+      </footer>
+    </div>
+  </div>
+
+  <!-- html2pdf for one-click download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script>
+    function downloadPDF() {
+      const element = document.getElementById("worksheet");
+      const opt = {
+        margin: [12, 12, 12, 12],
+        filename: "ES6-JavaScript-Assignments.pdf",
+        image: { type: "jpeg", quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, letterRendering: true },
+        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+        pagebreak: { mode: ["avoid-all", "css", "legacy"] },
+      };
+      html2pdf().set(opt).from(element).save();
+    }
+  </script>
+</body>
+</html>
